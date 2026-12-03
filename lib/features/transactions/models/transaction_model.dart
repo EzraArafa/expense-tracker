@@ -1,16 +1,13 @@
-enum TransactionType {
-  income,
-  expense,
-}
+enum TransactionType { income, expense }
 
 enum TransactionCategory {
   food,
   transport,
   bills,
-  entertaiment,
+  entertainment,
   salary,
   other,
-} 
+}
 
 class TransactionModel {
   final String id;
@@ -19,9 +16,9 @@ class TransactionModel {
   final TransactionType type;
   final TransactionCategory category;
   final DateTime date;
-  final String note;
+  final String? note;
 
-  const TransactionModel ({
+  const TransactionModel({
     required this.id,
     required this.title,
     required this.amount,
