@@ -1,4 +1,5 @@
 import 'package:expense_tracker/core/utils/app_formatter.dart';
+import 'package:expense_tracker/features/transactions/ui/pages/add_transaction_page.dart';
 import 'package:expense_tracker/features/transactions/ui/widgets/balance_card.dart';
 import 'package:flutter/material.dart';
 
@@ -58,8 +59,16 @@ class HomePage extends StatelessWidget {
         ],
       ),
       floatingActionButton: FloatingActionButton(
-        onPressed: () {
-          debugPrint('Tombol tambah ditekan');
+        onPressed: () async {
+          final newTransaction = await Navigator.push<TransactionModel>(
+            context,
+            MaterialPageRoute(builder: (context) => const AddTransactionPage()),
+          );
+          if (newTransaction != null) {
+            debugPrint(
+              'Transaksi baru: ${newTransaction.title} - ${newTransaction.amount}',
+            );
+          }
         },
         child: const Icon(Icons.add),
       ),
