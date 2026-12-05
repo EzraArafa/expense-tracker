@@ -1,3 +1,4 @@
+import 'package:expense_tracker/core/utils/app_formatter.dart';
 import 'package:flutter/material.dart';
 
 class BalanceCard extends StatelessWidget {
@@ -27,7 +28,7 @@ class BalanceCard extends StatelessWidget {
             ),
             const SizedBox(height: 8),
             Text(
-              'Rp ${totalBalance.toStringAsFixed(0)}',
+              AppFormatter.formatRupiah(totalBalance),
               style: const TextStyle(
                 color: Colors.white,
                 fontSize: 28,
@@ -47,7 +48,7 @@ class BalanceCard extends StatelessWidget {
                       style: TextStyle(color: Colors.white70, fontSize: 12),
                     ),
                     Text(
-                      '+ Rp ${totalIncome.toStringAsFixed(0)}',
+                      '+ Rp ${AppFormatter.formatRupiah(totalIncome)}',
                       style: const TextStyle(
                         color: Colors.white,
                         fontWeight: FontWeight.bold,
@@ -63,7 +64,7 @@ class BalanceCard extends StatelessWidget {
                       style: TextStyle(color: Colors.white70, fontSize: 12),
                     ),
                     Text(
-                      '- Rp ${totalExpense.toStringAsFixed(0)}',
+                      '- Rp ${AppFormatter.formatRupiah(totalExpense)}',
                       style: const TextStyle(
                         color: Colors.white,
                         fontWeight: FontWeight.bold,

@@ -1,3 +1,4 @@
+import 'package:expense_tracker/core/utils/app_formatter.dart';
 import 'package:expense_tracker/features/transactions/ui/pages/widgets/balance_card.dart';
 import 'package:flutter/material.dart';
 
@@ -40,9 +41,11 @@ class HomePage extends StatelessWidget {
                 return ListTile(
                   leading: const CircleAvatar(child: Icon(Icons.receipt_long)),
                   title: Text(transaction.title),
-                  subtitle: Text(subtitleText),
+                  subtitle: Text(
+                    '${AppFormatter.formatDate(transaction.date)} $subtitleText',
+                  ),
                   trailing: Text(
-                    '$prefix Rp ${transaction.amount.toStringAsFixed(0)}',
+                    '$prefix Rp ${AppFormatter.formatRupiah(transaction.amount)}',
                     style: TextStyle(
                       fontWeight: FontWeight.bold,
                       color: amountColor,
