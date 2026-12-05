@@ -16,7 +16,7 @@ class TransactionModel {
   final TransactionType type;
   final TransactionCategory category;
   final DateTime date;
-  final String? note;
+  final String note;
 
   const TransactionModel({
     required this.id,
