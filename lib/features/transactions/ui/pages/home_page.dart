@@ -1,5 +1,5 @@
 import 'package:expense_tracker/core/utils/app_formatter.dart';
-import 'package:expense_tracker/features/transactions/ui/pages/widgets/balance_card.dart';
+import 'package:expense_tracker/features/transactions/ui/widgets/balance_card.dart';
 import 'package:flutter/material.dart';
 
 import '../../models/dummy_transactions.dart';
