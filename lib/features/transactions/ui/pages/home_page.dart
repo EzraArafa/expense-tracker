@@ -24,35 +24,80 @@ class HomePage extends StatelessWidget {
                 totalExpense: state.totalExpense,
               ),
               Expanded(
-                child: ListView.builder(
-                  itemCount: state.transactions.length,
-                  itemBuilder: (context, index) {
-                    final transaction = state.transactions[index];
-                    final isIncome = transaction.type == TransactionType.income;
-                    final prefix = isIncome ? '+' : '-';
-                    final amountColor = isIncome ? Colors.green : Colors.red;
-                    final subtitleText = transaction.note.isNotEmpty
-                        ? transaction.note
-                        : transaction.category.name;
-
-                    return ListTile(
-                      leading: const CircleAvatar(
-                        child: Icon(Icons.receipt_long),
-                      ),
-                      title: Text(transaction.title),
-                      subtitle: Text(
-                        '${AppFormatter.formatDate(transaction.date)} $subtitleText',
-                      ),
-                      trailing: Text(
-                        '$prefix Rp ${AppFormatter.formatRupiah(transaction.amount)}',
-                        style: TextStyle(
-                          fontWeight: FontWeight.bold,
-                          color: amountColor,
+                child: state.transactions.isEmpty
+                    ? const Center(
+                        child: Text(
+                          'Belum ada transaksi. Tekan + untuk menambah.',
                         ),
+                      )
+                    : ListView.builder(
+                        itemCount: state.transactions.length,
+                        itemBuilder: (context, index) {
+                          final transaction = state.transactions[index];
+                          final isIncome =
+                              transaction.type == TransactionType.income;
+                          final prefix = isIncome ? '+' : '-';
+                          final amountColor = isIncome
+                              ? Colors.green
+                              : Colors.red;
+                          final subtitleText = transaction.note.isNotEmpty
+                              ? transaction.note
+                              : transaction.category.name;
+
+                          return Dismissible(
+                            key: ValueKey(transaction.id),
+                            direction: DismissDirection.endToStart,
+                            background: Container(
+                              color: Colors.red,
+                              alignment: Alignment.centerRight,
+                              padding: const EdgeInsets.only(right: 20),
+                              child: const Icon(
+                                Icons.delete,
+                                color: Colors.white,
+                              ),
+                            ),
+                            onDismissed: (direction) {
+                              final cubit = context.read<TransactionCubit>();
+                              cubit.deleteTransaction(transaction.id);
+
+                              ScaffoldMessenger.of(context)
+                                ..clearSnackBars()
+                                ..showSnackBar(
+                                  SnackBar(
+                                    content: Text(
+                                      'Transaksi "${transaction.title}" dihapus',
+                                    ),
+                                    action: SnackBarAction(
+                                      label: 'Batal',
+                                      onPressed: () {
+                                        cubit.restoreTransaction(
+                                          index,
+                                          transaction,
+                                        );
+                                      },
+                                    ),
+                                  ),
+                                );
+                            },
+                            child: ListTile(
+                              leading: const CircleAvatar(
+                                child: Icon(Icons.receipt_long),
+                              ),
+                              title: Text(transaction.title),
+                              subtitle: Text(
+                                '${AppFormatter.formatDate(transaction.date)} $subtitleText',
+                              ),
+                              trailing: Text(
+                                '$prefix Rp ${AppFormatter.formatRupiah(transaction.amount)}',
+                                style: TextStyle(
+                                  fontWeight: FontWeight.bold,
+                                  color: amountColor,
+                                ),
+                              ),
+                            ),
+                          );
+                        },
                       ),
-                    );
-                  },
-                ),
               ),
             ],
           );

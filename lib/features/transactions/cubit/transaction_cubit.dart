@@ -11,4 +11,18 @@ class TransactionCubit extends Cubit<TransactionState> {
     final updatedTransactions = [transaction, ...state.transactions];
     emit(TransactionState(transactions: updatedTransactions));
   }
+
+  void deleteTransaction(String id) {
+    final updatedTransaction = state.transactions
+        .where((transaction) => transaction.id != id)
+        .toList();
+    emit(TransactionState(transactions: updatedTransaction));
+  }
+
+  void restoreTransaction(int index, TransactionModel transaction) {
+    final updatedTransaction = List<TransactionModel>.from(state.transactions);
+    final safeIndex = index.clamp(0, updatedTransaction.length);
+    updatedTransaction.insert(safeIndex, transaction);
+    emit(TransactionState(transactions: updatedTransaction));
+  }
 }
