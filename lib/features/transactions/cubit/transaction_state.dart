@@ -24,4 +24,12 @@ class TransactionState {
     }
     return expense;
   }
+
+  double get balance => totalIncome - totalExpense;
+  bool canDelete(TransactionModel transaction) {
+    if (transaction.type == TransactionType.income) {
+      return (balance - transaction.amount) >= 0;
+    }
+    return true;
+  }
 }

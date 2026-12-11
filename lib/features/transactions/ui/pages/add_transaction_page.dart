@@ -1,5 +1,8 @@
 import 'package:expense_tracker/features/transactions/models/transaction_model.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+
+import '../../cubit/transaction_cubit.dart';
 
 class AddTransactionPage extends StatefulWidget {
   const AddTransactionPage({super.key});
@@ -96,6 +99,15 @@ class _AddTransactionPageState extends State<AddTransactionPage> {
                 final amount = double.tryParse(value ?? '');
                 if (amount == null || amount <= 0) {
                   return 'Masukkan nominal yang valid';
+                }
+                if (_selectedType == TransactionType.expense) {
+                  final currentBalance = context
+                      .read<TransactionCubit>()
+                      .state
+                      .balance;
+                  if (amount > currentBalance) {
+                    return 'Saldo tidak mencukupi untuk pengeluaran ini';
+                  }
                 }
                 return null;
               },

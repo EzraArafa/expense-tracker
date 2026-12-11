@@ -56,6 +56,21 @@ class HomePage extends StatelessWidget {
                                 color: Colors.white,
                               ),
                             ),
+                            confirmDismiss: (direction) async {
+                              if (!state.canDelete(transaction)) {
+                                ScaffoldMessenger.of(context)
+                                  ..clearSnackBars()
+                                  ..showSnackBar(
+                                    const SnackBar(
+                                      content: Text(
+                                        'Pemasukan tidak bisa dihapus karena dana sudah terpakai.',
+                                      ),
+                                    ),
+                                  );
+                                return false;
+                              }
+                              return true;
+                            },
                             onDismissed: (direction) {
                               final cubit = context.read<TransactionCubit>();
                               cubit.deleteTransaction(transaction.id);
