@@ -14,4 +14,8 @@ class AppFormatter {
     final formatter = DateFormat('dd/MM/yyyy', 'id_ID');
     return formatter.format(date);
   }
+
+  static String formatMonthYear(DateTime date) {
+    return DateFormat('MMMM yyyy', 'id_ID').format(date);
+  }
 }

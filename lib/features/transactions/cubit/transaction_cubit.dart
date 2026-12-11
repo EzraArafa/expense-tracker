@@ -5,24 +5,38 @@ import '../models/dummy_transactions.dart';
 import 'transaction_state.dart';
 
 class TransactionCubit extends Cubit<TransactionState> {
-  TransactionCubit() : super(TransactionState(transactions: dummyTransactions));
+  TransactionCubit()
+    : super(
+        TransactionState(
+          transactions: dummyTransactions,
+          selectedMonth: DateTime(DateTime.now().year, DateTime.now().month),
+        ),
+      );
 
   void addTransaction(TransactionModel transaction) {
     final updatedTransactions = [transaction, ...state.transactions];
-    emit(TransactionState(transactions: updatedTransactions));
+    emit(state.copyWith(transactions: updatedTransactions));
   }
 
   void deleteTransaction(String id) {
     final updatedTransaction = state.transactions
         .where((transaction) => transaction.id != id)
         .toList();
-    emit(TransactionState(transactions: updatedTransaction));
+    emit(state.copyWith(transactions: updatedTransaction));
   }
 
   void restoreTransaction(int index, TransactionModel transaction) {
     final updatedTransaction = List<TransactionModel>.from(state.transactions);
     final safeIndex = index.clamp(0, updatedTransaction.length);
     updatedTransaction.insert(safeIndex, transaction);
-    emit(TransactionState(transactions: updatedTransaction));
+    emit(state.copyWith(transactions: updatedTransaction));
+  }
+
+  void changeMonth(int monthOffset) {
+    final nextMonth = DateTime(
+      state.selectedMonth.year,
+      state.selectedMonth.month + monthOffset,
+    );
+    emit(state.copyWith(selectedMonth: nextMonth));
   }
 }

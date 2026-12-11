@@ -19,21 +19,51 @@ class HomePage extends StatelessWidget {
         builder: (context, state) {
           return Column(
             children: [
+              Padding(
+                padding: const EdgeInsets.symmetric(
+                  horizontal: 16,
+                  vertical: 8,
+                ),
+                child: Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  children: [
+                    IconButton(
+                      icon: const Icon(Icons.chevron_left),
+                      onPressed: () {
+                        context.read<TransactionCubit>().changeMonth(-1);
+                      },
+                    ),
+                    Text(
+                      AppFormatter.formatMonthYear(state.selectedMonth),
+                      style: const TextStyle(
+                        fontSize: 16,
+                        fontWeight: FontWeight.bold,
+                      ),
+                    ),
+                    IconButton(
+                      icon: const Icon(Icons.chevron_right),
+                      onPressed: () {
+                        context.read<TransactionCubit>().changeMonth(1);
+                      },
+                    ),
+                  ],
+                ),
+              ),
               BalanceCard(
                 totalIncome: state.totalIncome,
                 totalExpense: state.totalExpense,
               ),
               Expanded(
-                child: state.transactions.isEmpty
+                child: state.monthlyTransactions.isEmpty
                     ? const Center(
                         child: Text(
                           'Belum ada transaksi. Tekan + untuk menambah.',
                         ),
                       )
                     : ListView.builder(
-                        itemCount: state.transactions.length,
+                        itemCount: state.monthlyTransactions.length,
                         itemBuilder: (context, index) {
-                          final transaction = state.transactions[index];
+                          final transaction = state.monthlyTransactions[index];
                           final isIncome =
                               transaction.type == TransactionType.income;
                           final prefix = isIncome ? '+' : '-';

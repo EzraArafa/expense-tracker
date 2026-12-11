@@ -2,12 +2,23 @@ import 'package:expense_tracker/features/transactions/models/transaction_model.d
 
 class TransactionState {
   final List<TransactionModel> transactions;
+  final DateTime selectedMonth;
 
-  const TransactionState({required this.transactions});
+  const TransactionState({
+    required this.transactions,
+    required this.selectedMonth,
+  });
+
+  List<TransactionModel> get monthlyTransactions {
+    return transactions.where((transaction) {
+      return transaction.date.year == selectedMonth.year &&
+          transaction.date.month == selectedMonth.month;
+    }).toList();
+  }
 
   double get totalIncome {
     double total = 0;
-    for (final transaction in transactions) {
+    for (final transaction in monthlyTransactions) {
       if (transaction.type == TransactionType.income) {
         total += transaction.amount;
       }
@@ -16,13 +27,13 @@ class TransactionState {
   }
 
   double get totalExpense {
-    double expense = 0;
-    for (final transaction in transactions) {
+    double total = 0;
+    for (final transaction in monthlyTransactions) {
       if (transaction.type == TransactionType.expense) {
-        expense += transaction.amount;
+        total += transaction.amount;
       }
     }
-    return expense;
+    return total;
   }
 
   double get balance => totalIncome - totalExpense;
@@ -31,5 +42,15 @@ class TransactionState {
       return (balance - transaction.amount) >= 0;
     }
     return true;
+  }
+
+  TransactionState copyWith({
+    List<TransactionModel>? transactions,
+    DateTime? selectedMonth,
+  }) {
+    return TransactionState(
+      transactions: transactions ?? this.transactions,
+      selectedMonth: selectedMonth ?? this.selectedMonth,
+    );
   }
 }
