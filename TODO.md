@@ -19,8 +19,8 @@ Pencatat arus kas bulanan berbasis konsep amplop: saldo otomatis reset ke Rp 0 s
 ## Target Versi 1.0 (Siap Portofolio)
 
 ### 1. Integritas Aturan Bisnis (Prioritas Saat Ini)
-- [ ] Kunci bulan yang sudah lewat agar bersifat *read-only* (sembunyikan tombol `+` & matikan geser-hapus)
-- [ ] Atur batasan navigasi ke bulan depan agar tidak bisa menginput transaksi masa depan
+- [x] Kunci bulan yang sudah lewat agar bersifat *read-only* (sembunyikan tombol `+` & matikan geser-hapus)
+- [x] Atur batasan navigasi ke bulan depan agar tidak bisa menginput transaksi masa depan
 - [ ] Hapus data dummy setelah penyimpanan lokal siap
 
 ### 2. Data Permanen & Pengelolaan Transaksi

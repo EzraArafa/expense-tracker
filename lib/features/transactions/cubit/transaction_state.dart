@@ -38,10 +38,23 @@ class TransactionState {
 
   double get balance => totalIncome - totalExpense;
   bool canDelete(TransactionModel transaction) {
+    if (!isCurrentMonth) return false;
     if (transaction.type == TransactionType.income) {
       return (balance - transaction.amount) >= 0;
     }
     return true;
+  }
+
+  bool get isCurrentMonth {
+    final now = DateTime.now();
+    return selectedMonth.year == now.year && selectedMonth.month == now.month;
+  }
+
+  bool get canGoNextMonth {
+    final now = DateTime.now();
+    final currentMonth = DateTime(now.year, now.month);
+    final viewedMonth = DateTime(selectedMonth.year, selectedMonth.month);
+    return viewedMonth.isBefore(currentMonth);
   }
 
   TransactionState copyWith({

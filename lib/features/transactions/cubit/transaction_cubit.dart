@@ -14,11 +14,15 @@ class TransactionCubit extends Cubit<TransactionState> {
       );
 
   void addTransaction(TransactionModel transaction) {
+    if (!state.isCurrentMonth) return;
+
     final updatedTransactions = [transaction, ...state.transactions];
     emit(state.copyWith(transactions: updatedTransactions));
   }
 
   void deleteTransaction(String id) {
+    if (!state.isCurrentMonth) return;
+
     final updatedTransaction = state.transactions
         .where((transaction) => transaction.id != id)
         .toList();
@@ -33,10 +37,15 @@ class TransactionCubit extends Cubit<TransactionState> {
   }
 
   void changeMonth(int monthOffset) {
+    final now = DateTime.now();
+    final currentMonth = DateTime(now.year, now.month);
     final nextMonth = DateTime(
       state.selectedMonth.year,
       state.selectedMonth.month + monthOffset,
     );
+
+    if (nextMonth.isAfter(currentMonth)) return;
+
     emit(state.copyWith(selectedMonth: nextMonth));
   }
 }

@@ -42,9 +42,11 @@ class HomePage extends StatelessWidget {
                     ),
                     IconButton(
                       icon: const Icon(Icons.chevron_right),
-                      onPressed: () {
-                        context.read<TransactionCubit>().changeMonth(1);
-                      },
+                      onPressed: state.canGoNextMonth
+                          ? () {
+                              context.read<TransactionCubit>().changeMonth(1);
+                            }
+                          : null,
                     ),
                   ],
                 ),
@@ -55,9 +57,11 @@ class HomePage extends StatelessWidget {
               ),
               Expanded(
                 child: state.monthlyTransactions.isEmpty
-                    ? const Center(
+                    ? Center(
                         child: Text(
-                          'Belum ada transaksi. Tekan + untuk menambah.',
+                          state.isCurrentMonth
+                              ? 'Belum ada transaksi. Tekan + untuk menambah.'
+                              : 'Tidak ada transaksi di bulan ini',
                         ),
                       )
                     : ListView.builder(
@@ -76,7 +80,9 @@ class HomePage extends StatelessWidget {
 
                           return Dismissible(
                             key: ValueKey(transaction.id),
-                            direction: DismissDirection.endToStart,
+                            direction: state.isCurrentMonth
+                                ? DismissDirection.endToStart
+                                : DismissDirection.none,
                             background: Container(
                               color: Colors.red,
                               alignment: Alignment.centerRight,
@@ -148,18 +154,30 @@ class HomePage extends StatelessWidget {
           );
         },
       ),
-      floatingActionButton: FloatingActionButton(
-        onPressed: () async {
-          final newTransaction = await Navigator.push<TransactionModel>(
-            context,
-            MaterialPageRoute(builder: (context) => const AddTransactionPage()),
-          );
-          if (newTransaction != null && context.mounted) {
-            context.read<TransactionCubit>().addTransaction(newTransaction);
-          }
-        },
-        child: const Icon(Icons.add),
-      ),
+      floatingActionButton:
+          BlocSelector<TransactionCubit, TransactionState, bool>(
+            selector: (state) => state.isCurrentMonth,
+            builder: (context, isCurrentMonth) {
+              if (!isCurrentMonth) return const SizedBox.shrink();
+
+              return FloatingActionButton(
+                onPressed: () async {
+                  final newTransaction = await Navigator.push<TransactionModel>(
+                    context,
+                    MaterialPageRoute(
+                      builder: (context) => const AddTransactionPage(),
+                    ),
+                  );
+                  if (newTransaction != null && context.mounted) {
+                    context.read<TransactionCubit>().addTransaction(
+                      newTransaction,
+                    );
+                  }
+                },
+                child: const Icon(Icons.add),
+              );
+            },
+          ),
     );
   }
 }
