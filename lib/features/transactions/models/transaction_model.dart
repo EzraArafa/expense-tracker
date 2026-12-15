@@ -47,4 +47,28 @@ class TransactionModel {
       note: note ?? this.note,
     );
   }
+
+  Map<String, dynamic> toMap() {
+    return {
+      'id': id,
+      'title': title,
+      'amount': amount,
+      'date': date.toIso8601String(),
+      'type': type.name,
+      'category': category.name,
+      'note': note,
+    };
+  }
+
+  factory TransactionModel.fromMap(Map<String, dynamic> map) {
+    return TransactionModel(
+      id: map['id'] as String,
+      title: map['title'] as String,
+      amount: (map['amount'] as num).toDouble(),
+      date: DateTime.parse(map['date'] as String),
+      type: TransactionType.values.byName(map['type'] as String),
+      category: TransactionCategory.values.byName(map['category'] as String),
+      note: map['note'] as String? ?? '',
+    );
+  }
 }

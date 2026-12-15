@@ -1,3 +1,4 @@
+import 'package:expense_tracker/features/transactions/data/transaction_repository.dart';
 import 'package:flutter/material.dart';
 import 'package:intl/date_symbol_data_local.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -17,7 +18,8 @@ class ExpenseTrackerApp extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return BlocProvider(
-      create: (context) => TransactionCubit(),
+      create: (_) =>
+          TransactionCubit(SqliteTransactionRepository())..loadTransaction(),
       child: MaterialApp(
         title: 'Expense Tracker',
         theme: ThemeData(

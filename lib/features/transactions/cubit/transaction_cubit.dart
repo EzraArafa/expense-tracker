@@ -1,35 +1,55 @@
+import 'package:expense_tracker/features/transactions/data/transaction_repository.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 import '../models/transaction_model.dart';
-import '../models/dummy_transactions.dart';
 import 'transaction_state.dart';
 
 class TransactionCubit extends Cubit<TransactionState> {
-  TransactionCubit()
+  final TransactionRepository _repository;
+  TransactionCubit(this._repository)
     : super(
         TransactionState(
-          transactions: dummyTransactions,
+          transactions: const [],
           selectedMonth: DateTime(DateTime.now().year, DateTime.now().month),
+          isLoading: true,
         ),
       );
 
-  void addTransaction(TransactionModel transaction) {
+  Future<void> loadTransaction() async {
+    emit(state.copyWith(isLoading: true));
+    try {
+      final transactions = await _repository.getAllTransactions();
+      emit(state.copyWith(transactions: transactions, isLoading: false));
+    } catch (_) {
+      emit(state.copyWith(isLoading: false));
+    }
+  }
+
+  Future<void> addTransaction(TransactionModel transaction) async {
     if (!state.isCurrentMonth) return;
 
+    await _repository.insertTransaction(transaction);
     final updatedTransactions = [transaction, ...state.transactions];
     emit(state.copyWith(transactions: updatedTransactions));
   }
 
-  void deleteTransaction(String id) {
+  Future<void> deleteTransaction(String id) async {
     if (!state.isCurrentMonth) return;
 
+    await _repository.deleteTransaction(id);
     final updatedTransaction = state.transactions
         .where((transaction) => transaction.id != id)
         .toList();
     emit(state.copyWith(transactions: updatedTransaction));
   }
 
-  void restoreTransaction(int index, TransactionModel transaction) {
+  Future<void> restoreTransaction(
+    int index,
+    TransactionModel transaction,
+  ) async {
+    if (!state.isCurrentMonth) return;
+
+    await _repository.insertTransaction(transaction);
     final updatedTransaction = List<TransactionModel>.from(state.transactions);
     final safeIndex = index.clamp(0, updatedTransaction.length);
     updatedTransaction.insert(safeIndex, transaction);

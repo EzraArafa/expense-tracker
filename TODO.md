@@ -21,10 +21,10 @@ Pencatat arus kas bulanan berbasis konsep amplop: saldo otomatis reset ke Rp 0 s
 ### 1. Integritas Aturan Bisnis (Prioritas Saat Ini)
 - [x] Kunci bulan yang sudah lewat agar bersifat *read-only* (sembunyikan tombol `+` & matikan geser-hapus)
 - [x] Atur batasan navigasi ke bulan depan agar tidak bisa menginput transaksi masa depan
-- [ ] Hapus data dummy setelah penyimpanan lokal siap
+- [x] Hapus data dummy setelah penyimpanan lokal siap
 
 ### 2. Data Permanen & Pengelolaan Transaksi
-- [ ] Implementasi penyimpanan lokal (*Local Persistence*) agar data tidak hilang saat aplikasi ditutup
+- [x] Implementasi penyimpanan lokal (*Local Persistence*) agar data tidak hilang saat aplikasi ditutup
 - [ ] Fitur edit transaksi (hanya aktif di bulan berjalan)
 - [ ] Tambahkan *Date Picker* di form transaksi (dibatasi pada bulan berjalan)
 

@@ -56,12 +56,14 @@ class HomePage extends StatelessWidget {
                 totalExpense: state.totalExpense,
               ),
               Expanded(
-                child: state.monthlyTransactions.isEmpty
+                child: state.isLoading
+                    ? const Center(child: CircularProgressIndicator())
+                    : state.monthlyTransactions.isEmpty
                     ? Center(
                         child: Text(
                           state.isCurrentMonth
-                              ? 'Belum ada transaksi. Tekan + untuk menambah.'
-                              : 'Tidak ada transaksi di bulan ini',
+                              ? 'Belum ada transaksi di bulan ini. Tekan + untuk menambah.'
+                              : 'Tidak ada transaksi dibulan ini.',
                         ),
                       )
                     : ListView.builder(

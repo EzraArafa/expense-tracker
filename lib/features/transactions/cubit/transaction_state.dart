@@ -3,10 +3,12 @@ import 'package:expense_tracker/features/transactions/models/transaction_model.d
 class TransactionState {
   final List<TransactionModel> transactions;
   final DateTime selectedMonth;
+  final bool isLoading;
 
   const TransactionState({
     required this.transactions,
     required this.selectedMonth,
+    this.isLoading = false,
   });
 
   List<TransactionModel> get monthlyTransactions {
@@ -60,10 +62,12 @@ class TransactionState {
   TransactionState copyWith({
     List<TransactionModel>? transactions,
     DateTime? selectedMonth,
+    bool? isLoading,
   }) {
     return TransactionState(
       transactions: transactions ?? this.transactions,
       selectedMonth: selectedMonth ?? this.selectedMonth,
+      isLoading: isLoading ?? this.isLoading,
     );
   }
 }
